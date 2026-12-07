@@ -1,0 +1,59 @@
+{
+  "name": "@linhey/dsh-image-gen",
+  "version": "0.2.2",
+  "private": true,
+  "type": "module",
+  "description": "Generates and edits workspace images with OpenAI GPT Image or Sub2API Grok Imagine.",
+  "engines": {
+    "dsh": "0.2.2-rc.5 || ^0.2.3-alpha.2"
+  },
+  "scripts": {
+    "build:client": "node scripts/build-client.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./logic": "./logic.js",
+    "./client": "./lib/client.js",
+    "./remote": "./remote.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-attachment": "0.2.2-rc.5 || ^0.2.3-alpha.2",
+    "@deepseek-ai/dsh-credentials": "0.2.2-rc.5 || ^0.2.3-alpha.2",
+    "@deepseek-ai/dsh-session": "0.2.2-rc.5 || ^0.2.3-alpha.2",
+    "@deepseek-ai/dsh-tools": "0.2.2-rc.5 || ^0.2.3-alpha.2",
+    "@deepseek-ai/dsh-typert-protocol": "0.2.2-rc.5 || ^0.2.3-alpha.2",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "zod": "4.4.3"
+  },
+  "files": [
+    "*.js",
+    "lib/client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "IMAGEGEN.md",
+    "THIRD-PARTY-NOTICES.md",
+    "LICENSE.zod"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-api-gateway",
+        "@deepseek-ai/dsh-client-ui-tool",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}

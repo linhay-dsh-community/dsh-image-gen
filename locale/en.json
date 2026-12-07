@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Image generation",
+    "description": "Generate and edit images with OpenAI GPT Image or Grok Imagine. Results appear in chat and are saved in the workspace."
+  }
+}

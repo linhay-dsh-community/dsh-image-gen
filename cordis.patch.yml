@@ -1,0 +1,3 @@
+- insert:
+    - id: linhey-image-gen
+      name: '@linhey/dsh-image-gen'

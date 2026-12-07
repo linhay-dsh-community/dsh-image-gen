@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "生图",
+    "description": "使用 OpenAI GPT Image 或 Grok Imagine 生成和编辑图片，在对话中预览，结果保存到工作区。"
+  }
+}
